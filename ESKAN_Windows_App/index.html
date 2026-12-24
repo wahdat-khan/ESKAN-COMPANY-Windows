@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101722">
+  <title>ESKAN COMPANY | معماری و ساختمان</title>
+  <style>
+    :root {
+      --navy: #101722;
+      --navy-2: #172334;
+      --gold: #c8a66a;
+      --cream: #f6f4ef;
+      --white: #fff;
+      --muted: #aeb5be;
+      --ink: #19212b;
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 24px 70px rgba(4,11,20,.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.8;
+    }
+    body[dir="ltr"] { font-family: Arial, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: absolute; z-index: 5; top: 0; left: 0; right: 0;
+      color: white; padding: 20px 0;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 1.5px; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid var(--gold); color: var(--gold); font-family: Georgia, serif;
+      font-size: 20px; transform: rotate(45deg);
+    }
+    .brand-mark span { transform: rotate(-45deg); }
+    .navlinks { display: flex; gap: 25px; align-items: center; font-size: 13px; color: #e4e7eb; }
+    .navlinks a:hover { color: var(--gold); }
+    .nav-actions { display:flex; gap:10px; align-items:center; }
+    .lang {
+      color: white; background: rgba(255,255,255,.08); border: 1px solid var(--line);
+      padding: 9px 11px; border-radius: 4px;
+    }
+    .menu-toggle { display:none; color:white; background:none; border:1px solid var(--line); padding:8px 12px; }
+    .hero {
+      min-height: 630px; position: relative; display: flex; align-items: center;
+      color: white; overflow: hidden; background: #111a27;
+    }
+    .hero::before {
+      content:""; position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(9,15,23,.84) 0%, rgba(9,15,23,.42) 49%, rgba(9,15,23,.28) 100%),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85") center 55%/cover;
+      transform: scale(1.02);
+    }
+    .hero::after { content:""; position:absolute; inset:auto 0 0; height:120px; background:linear-gradient(transparent,rgba(9,15,23,.5)); }
+    .hero-content { position:relative; z-index:1; padding-top:60px; max-width:670px; }
+    .eyebrow { color:var(--gold); font-size:12px; letter-spacing:2px; text-transform:uppercase; }
+    h1 { font-size: clamp(38px, 6vw, 72px); line-height:1.17; margin:14px 0 20px; letter-spacing:-1.5px; }
+    .hero p { color:#e0e4e9; max-width:570px; font-size:16px; margin:0 0 28px; }
+    .buttons { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      border:1px solid var(--gold); padding:12px 21px; min-height:48px;
+      background:var(--gold); color:#111821; font-weight:700; border-radius:3px;
+      transition:.25s;
+    }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 10px 25px #0003; }
+    .btn.outline { color:white; background:transparent; border-color:#ffffff85; }
+    .hero-note { position:absolute; z-index:1; bottom:30px; color:#d4d8dd; font-size:11px; }
+    .section { padding:90px 0; }
+    .section.dark { background:var(--navy); color:white; }
+    .section-head { display:flex; justify-content:space-between; gap:30px; align-items:end; margin-bottom:36px; }
+    .section h2 { font-size:clamp(28px,4vw,42px); line-height:1.25; margin:7px 0 0; }
+    .section-head p { max-width:510px; color:#717b87; margin:0; }
+    .dark .section-head p { color:#aab2bd; }
+    .gold-line { width:54px; height:2px; background:var(--gold); margin:15px 0; }
+    .stats {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:#ffffff18;
+      border:1px solid #ffffff18; margin-top:-1px;
+    }
+    .stat { background:var(--navy); padding:25px; text-align:center; }
+    .stat strong { color:var(--gold); display:block; font-size:30px; }
+    .stat span { color:#bdc4cc; font-size:13px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .service-card {
+      background:white; border:1px solid #e8e5de; padding:25px; min-height:210px;
+      transition:.25s; position:relative; overflow:hidden;
+    }
+    .service-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+    .service-icon { color:var(--gold); font-size:26px; }
+    .service-card h3 { margin:8px 0; font-size:18px; }
+    .service-card p { margin:0; color:#727b86; font-size:13px; }
+    .sample-label { display:inline-block; font-size:10px; color:#66502b; background:#f2e8d5; padding:3px 8px; border-radius:20px; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
+    .filter {
+      border:1px solid #ffffff30; background:transparent; color:#dce1e7;
+      padding:8px 14px; border-radius:30px; font-size:12px;
+    }
+    .filter.active, .filter:hover { background:var(--gold); color:#151b22; border-color:var(--gold); }
+    .projects { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .project { background:#1a2636; overflow:hidden; border:1px solid #ffffff12; }
+    .project img { width:100%; height:230px; object-fit:cover; display:block; transition:.5s; }
+    .project:hover img { transform:scale(1.04); }
+    .project-body { padding:17px 19px 20px; }
+    .project-body h3 { margin:0 0 5px; font-size:17px; }
+    .project-body p { margin:0 0 12px; color:#aeb7c2; font-size:12px; }
+    .project-meta { display:flex; justify-content:space-between; color:var(--gold); font-size:11px; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+    .step { padding:24px; border-inline-start:1px solid #e2ded5; position:relative; }
+    .step:nth-child(3n) { border-inline-start:0; }
+    .step-number { color:var(--gold); font:30px Georgia,serif; }
+    .step h3 { margin:5px 0; font-size:17px; }
+    .step p { margin:0; color:#747d88; font-size:13px; }
+    .calculator-wrap { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+    .calculator { background:white; padding:28px; color:var(--ink); box-shadow:var(--shadow); }
+    .field { margin-bottom:15px; }
+    .field label { display:block; font-size:12px; font-weight:700; margin-bottom:6px; }
+    .field input, .field select, .field textarea {
+      width:100%; border:1px solid #dce0e4; background:#fbfbfa; padding:11px 12px; outline:none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color:var(--gold); }
+    .result { margin-top:16px; padding:17px; background:#f5f0e6; border-right:3px solid var(--gold); }
+    .result strong { display:block; font-size:22px; color:#56421e; }
+    .fineprint { font-size:11px; color:#737b84; }
+    .contact-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:40px; }
+    .contact-copy p { color:#aeb7c2; }
+    .contact-item { padding:14px 0; border-bottom:1px solid #ffffff1b; color:#e5e7ea; }
+    .contact-item b { color:var(--gold); display:block; font-size:12px; }
+    .form-card { background:white; color:var(--ink); padding:28px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+    .form-grid .full { grid-column:1/-1; }
+    .notice { display:none; padding:12px; margin-top:12px; background:#e7f5ea; color:#236236; font-size:13px; }
+    footer { background:#0b1119; color:#aeb7c2; padding:28px 0; font-size:12px; }
+    .footer-row { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .whatsapp {
+      position:fixed; z-index:8; bottom:22px; inset-inline-end:22px; width:54px; height:54px;
+      border-radius:50%; background:#25d366; color:white; display:grid; place-items:center;
+      font-size:24px; box-shadow:0 8px 25px #0004;
+    }
+    .toast { position:fixed; z-index:10; bottom:90px; inset-inline-end:22px; background:#172334; color:white; padding:12px 18px; display:none; box-shadow:var(--shadow); }
+    @media(max-width:850px) {
+      .navlinks { display:none; position:absolute; top:75px; left:20px; right:20px; padding:18px; background:#111a27; flex-direction:column; align-items:stretch; }
+      .navlinks.open { display:flex; }
+      .menu-toggle { display:block; }
+      .cards,.projects { grid-template-columns:repeat(2,1fr); }
+      .contact-grid,.calculator-wrap { grid-template-columns:1fr; }
+      .section-head { align-items:start; flex-direction:column; }
+    }
+    @media(max-width:560px) {
+      .container { width:min(100% - 28px,1160px); }
+      .hero { min-height:650px; }
+      .hero-content { padding-top:60px; }
+      .cards,.projects,.steps,.stats { grid-template-columns:1fr; }
+      .step,.step:nth-child(3n) { border-inline-start:0; border-bottom:1px solid #e2ded5; }
+      .form-grid { grid-template-columns:1fr; }
+      .form-grid .full { grid-column:auto; }
+      .section { padding:65px 0; }
+      .footer-row { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body dir="rtl">
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="ESKAN COMPANY">
+        <span class="brand-mark"><span>E</span></span>
+        <span>ESKAN <small style="display:block;font-size:9px;color:#c8a66a;letter-spacing:3px">COMPANY</small></span>
+      </a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#home" data-i18n="navHome">خانه</a>
+        <a href="#services" data-i18n="navServices">خدمات</a>
+        <a href="#projects" data-i18n="navProjects">پروژه‌ها</a>
+        <a href="#process" data-i18n="navProcess">مراحل کار</a>
+        <a href="#estimate" data-i18n="navEstimate">تخمین هزینه</a>
+        <a href="#contact" data-i18n="navContact">تماس</a>
+      </nav>
+      <div class="nav-actions">
+        <select class="lang" id="language" aria-label="Language">
+          <option value="fa">دری</option><option value="ps">پښتو</option><option value="en">English</option>
+        </select>
+        <button class="menu-toggle" id="menuToggle" aria-label="بازکردن منو">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow" data-i18n="heroEyebrow">معماری • طراحی • ساخت</div>
+          <h1 data-i18n="heroTitle">فضاهایی برای<br>زندگی بهتر می‌سازیم.</h1>
+          <p data-i18n="heroText">ESKAN COMPANY؛ همراه شما از ایده و طراحی تا نظارت و اجرای پروژه‌های ساختمانی.</p>
+          <div class="buttons">
+            <a class="btn" href="#contact" data-i18n="requestBtn">درخواست مشاوره</a>
+            <a class="btn outline" href="#projects" data-i18n="projectsBtn">مشاهده پروژه‌ها</a>
+          </div>
+        </div>
+      </div>
+      <div class="container hero-note"><span class="sample-label" data-i18n="heroSample">تصویر نمونه نمایشی</span></div>
+    </section>
+
+    <section class="section dark" style="padding:0 0 30px">
+      <div class="container stats">
+        <div class="stat"><strong>360°</strong><span data-i18n="stat1">نگاه یکپارچه به پروژه</span></div>
+        <div class="stat"><strong>3D</strong><span data-i18n="stat2">ارائه تصویری طرح‌ها</span></div>
+        <div class="stat"><strong>01—09</strong><span data-i18n="stat3">مراحل شفاف پروژه</span></div>
+        <div class="stat"><strong>3</strong><span data-i18n="stat4">زبان رابط کاربری</span></div>
+      </div>
+      <div class="container" style="text-align:center;padding-top:14px;color:#8f99a5;font-size:10px" data-i18n="statsNote">آمار بالا امکانات و ساختار نمونه این وب‌اپلیکیشن را نشان می‌دهد، نه سوابق واقعی شرکت.</div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow" data-i18n="serviceEyebrow">آنچه ارائه می‌کنیم</div><h2 data-i18n="serviceTitle">خدمات مهندسی و طراحی</h2><div class="gold-line"></div></div>
+          <p data-i18n="serviceIntro">ساختار پیشنهادی خدمات برای معرفی آنلاین شرکت. فهرست نهایی و دامنه هر خدمت باید توسط ESKAN COMPANY تأیید شود.</p>
+        </div>
+        <div class="cards" id="serviceCards"></div>
+      </div>
+    </section>
+
+    <section class="section dark" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow" data-i18n="projectEyebrow">منتخب‌ها</div><h2 data-i18n="projectTitle">گالری پروژه‌ها</h2><div class="gold-line"></div></div>
+          <p data-i18n="projectIntro">تصاویر زیر برای نمایش طراحی رابط کاربری هستند و پروژه واقعی ESKAN COMPANY محسوب نمی‌شوند.</p>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="projects" id="projectCards"></div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow" data-i18n="processEyebrow">شفاف و مرحله‌به‌مرحله</div><h2 data-i18n="processTitle">مسیر اجرای پروژه</h2><div class="gold-line"></div></div>
+          <p data-i18n="processIntro">این روند پیشنهادی، از ثبت درخواست تا تحویل نهایی را نمایش می‌دهد. وضعیت واقعی پروژه‌ها باید در سامانه پشتیبان ثبت شود.</p>
+        </div>
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <section class="section dark" id="estimate">
+      <div class="container calculator-wrap">
+        <div>
+          <div class="eyebrow" data-i18n="estimateEyebrow">برآورد اولیه</div>
+          <h2 data-i18n="estimateTitle">هزینه را حدودی محاسبه کنید</h2>
+          <div class="gold-line"></div>
+          <p style="color:#aeb7c2" data-i18n="estimateText">این ابزار صرفاً نمونه نمایشی است. نرخ‌ها فرضی‌اند و قیمت نهایی پس از بررسی نیازمندی‌ها توسط شرکت تعیین می‌شود.</p>
+          <p style="color:#aeb7c2;font-size:12px" data-i18n="estimateUnit">واحد نمایش: دالر آمریکا (USD)</p>
+        </div>
+        <div class="calculator">
+          <div class="field"><label data-i18n="projectType">نوع پروژه</label>
+            <select id="calcType"><option value="residential" data-i18n="residential">مسکونی</option><option value="commercial" data-i18n="commercial">تجاری</option><option value="interior" data-i18n="interior">طراحی داخلی</option></select>
+          </div>
+          <div class="field"><label data-i18n="areaLabel">مساحت تقریبی (متر مربع)</label><input id="area" type="number" min="1" value="150"></div>
+          <div class="field"><label data-i18n="serviceLevel">نوع خدمات</label>
+            <select id="calcService"><option value="design" data-i18n="designOnly">طراحی</option><option value="full" data-i18n="designSupervision">طراحی و نظارت</option><option value="execution" data-i18n="designBuild">طراحی و اجرای کامل</option></select>
+          </div>
+          <button class="btn" id="calculate" type="button" data-i18n="calculateBtn">محاسبه تخمینی</button>
+          <div class="result"><span data-i18n="estimateResult">برآورد تقریبی</span><strong id="estimateValue">—</strong><div class="fineprint" data-i18n="estimateDisclaimer">این مبلغ قطعی نیست و نیازمند تأیید شرکت است.</div></div>
+          <button class="btn outline" style="color:#26313d;border-color:#b7bec6;margin-top:12px" id="printBtn" type="button" data-i18n="printBtn">چاپ / ذخیره PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="contact" style="background:#131d2a">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <div class="eyebrow" data-i18n="contactEyebrow">گفت‌وگو را آغاز کنیم</div>
+          <h2 data-i18n="contactTitle">پروژه بعدی شما از اینجا شروع می‌شود.</h2>
+          <div class="gold-line"></div>
+          <p data-i18n="contactIntro">مشخصات اولیه را ثبت کنید تا تیم شرکت پس از راه‌اندازی سامانه واقعی بتواند با شما تماس بگیرد.</p>
+          <div class="contact-item"><b data-i18n="phoneLabel">تلفن</b><span dir="ltr">+93 XX XXX XXXX</span></div>
+          <div class="contact-item"><b data-i18n="emailLabel">ایمیل</b><span dir="ltr">info@eskan.example</span></div>
+          <p style="font-size:11px" data-i18n="placeholderContact">اطلاعات تماس بالا نمونه است؛ پیش از انتشار با اطلاعات رسمی شرکت جایگزین شود.</p>
+        </div>
+        <form class="form-card" id="requestForm">
+          <h3 style="margin-top:0" data-i18n="formTitle">ثبت درخواست پروژه</h3>
+          <div class="form-grid">
+            <div class="field"><label data-i18n="nameLabel">نام کامل</label><input name="name" required data-placeholder="namePlaceholder"></div>
+            <div class="field"><label data-i18n="phoneLabel">شماره تماس / واتساپ</label><input name="phone" required type="tel" dir="ltr" placeholder="+93"></div>
+            <div class="field"><label data-i18n="emailLabel">ایمیل</label><input name="email" type="email" dir="ltr" placeholder="name@example.com"></div>
+            <div class="field"><label data-i18n="projectType">نوع پروژه</label><select name="type" id="formType"></select></div>
+            <div class="field"><label data-i18n="locationLabel">موقعیت پروژه</label><input name="location" required data-placeholder="locationPlaceholder"></div>
+            <div class="field"><label data-i18n="areaLabel">مساحت تقریبی</label><input name="area" type="number" min="1" data-placeholder="areaPlaceholder"></div>
+            <div class="field full"><label data-i18n="detailsLabel">توضیحات نیازمندی‌ها</label><textarea name="details" rows="4" data-placeholder="detailsPlaceholder"></textarea></div>
+          </div>
+          <button class="btn" type="submit" data-i18n="submitBtn">ثبت درخواست</button>
+          <div class="fineprint" style="margin-top:10px" data-i18n="localStorageNote">نسخه نمایشی: اطلاعات فقط در حافظه محلی همین مرورگر ذخیره می‌شود؛ برای دریافت واقعی درخواست، Backend لازم است.</div>
+          <div class="notice" id="formNotice"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="brand"><span class="brand-mark"><span>E</span></span><span>ESKAN <small style="display:block;font-size:9px;color:#c8a66a;letter-spacing:3px">COMPANY</small></span></div>
+      <span data-i18n="footerText">© 2026 ESKAN COMPANY — نسخه نمایشی وب‌اپلیکیشن</span>
+      <a href="#home" data-i18n="backTop">بازگشت به بالا ↑</a>
+    </div>
+  </footer>
+  <a class="whatsapp" href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const translations = {
+      fa: {
+        dir:"rtl", navHome:"خانه",navServices:"خدمات",navProjects:"پروژه‌ها",navProcess:"مراحل کار",navEstimate:"تخمین هزینه",navContact:"تماس",
+        heroEyebrow:"معماری • طراحی • ساخت",heroTitle:"فضاهایی برای<br>زندگی بهتر می‌سازیم.",heroText:"ESKAN COMPANY؛ همراه شما از ایده و طراحی تا نظارت و اجرای پروژه‌های ساختمانی.",requestBtn:"درخواست مشاوره",projectsBtn:"مشاهده پروژه‌ها",heroSample:"تصویر نمونه نمایشی",
+        stat1:"نگاه یکپارچه به پروژه",stat2:"ارائه تصویری طرح‌ها",stat3:"مراحل شفاف پروژه",stat4:"زبان رابط کاربری",statsNote:"آمار بالا امکانات و ساختار نمونه این وب‌اپلیکیشن را نشان می‌دهد، نه سوابق واقعی شرکت.",
+        serviceEyebrow:"آنچه ارائه می‌کنیم",serviceTitle:"خدمات مهندسی و طراحی",serviceIntro:"ساختار پیشنهادی خدمات برای معرفی آنلاین شرکت. فهرست نهایی و دامنه هر خدمت باید توسط ESKAN COMPANY تأیید شود.",
+        projectEyebrow:"منتخب‌ها",projectTitle:"گالری پروژه‌ها",projectIntro:"تصاویر زیر برای نمایش طراحی رابط کاربری هستند و پروژه واقعی ESKAN COMPANY محسوب نمی‌شوند.",
+        processEyebrow:"شفاف و مرحله‌به‌مرحله",processTitle:"مسیر اجرای پروژه",processIntro:"این روند پیشنهادی، از ثبت درخواست تا تحویل نهایی را نمایش می‌دهد. وضعیت واقعی پروژه‌ها باید در سامانه پشتیبان ثبت شود.",
+        estimateEyebrow:"برآورد اولیه",estimateTitle:"هزینه را حدودی محاسبه کنید",estimateText:"این ابزار صرفاً نمونه نمایشی است. نرخ‌ها فرضی‌اند و قیمت نهایی پس از بررسی نیازمندی‌ها توسط شرکت تعیین می‌شود.",estimateUnit:"واحد نمایش: دالر آمریکا (USD)",
+        projectType:"نوع پروژه",residential:"مسکونی",commercial:"تجاری",interior:"طراحی داخلی",areaLabel:"مساحت تقریبی (متر مربع)",serviceLevel:"نوع خدمات",designOnly:"طراحی",designSupervision:"طراحی و نظارت",designBuild:"طراحی و اجرای کامل",calculateBtn:"محاسبه تخمینی",estimateResult:"برآورد تقریبی",estimateDisclaimer:"این مبلغ قطعی نیست و نیازمند تأیید شرکت است.",printBtn:"چاپ / ذخیره PDF",
+        contactEyebrow:"گفت‌وگو را آغاز کنیم",contactTitle:"پروژه بعدی شما از اینجا شروع می‌شود.",contactIntro:"مشخصات اولیه را ثبت کنید تا تیم شرکت پس از راه‌اندازی سامانه واقعی بتواند با شما تماس بگیرد.",phoneLabel:"شماره تماس / واتساپ",emailLabel:"ایمیل",placeholderContact:"اطلاعات تماس بالا نمونه است؛ پیش از انتشار با اطلاعات رسمی شرکت جایگزین شود.",
+        formTitle:"ثبت درخواست پروژه",nameLabel:"نام کامل",namePlaceholder:"نام و نام خانوادگی",locationLabel:"موقعیت پروژه",locationPlaceholder:"شهر / منطقه",detailsLabel:"توضیحات نیازمندی‌ها",detailsPlaceholder:"درباره پروژه و نیازهای خود بنویسید...",areaPlaceholder:"مثلاً 150",submitBtn:"ثبت درخواست",localStorageNote:"نسخه نمایشی: اطلاعات فقط در حافظه محلی همین مرورگر ذخیره می‌شود؛ برای دریافت واقعی درخواست، Backend لازم است.",
+        footerText:"© 2026 ESKAN COMPANY — نسخه نمایشی وب‌اپلیکیشن",backTop:"بازگشت به بالا ↑",sent:"درخواست شما در این مرورگر ذخیره شد. برای استفاده واقعی، اتصال سرور لازم است.",estimatePrefix:"حدود ",currency:" دالر",perSqm:" / مترمربع",filterAll:"همه",filterResidential:"مسکونی",filterCommercial:"تجاری",filterInterior:"داخلی",filterPlans:"نقشه و سه‌بعدی",sample:"نمونه نمایشی",status:"طرح مفهومی",view:"مشاهده جزئیات",
+        services:[
+          ["⌂","طراحی معماری ساختمان","ایده‌پردازی و طراحی فضا با توجه به نیاز پروژه."],["▤","پلان و نقشه‌های ساختمانی","تنظیم نقشه‌های پیشنهادی و مدارک طراحی."],["▱","طراحی نما و Elevation","توسعه زبان بصری و نمای بیرونی ساختمان."],["⌗","مقاطع و جزئیات فنی","نمایش اجزا و جزئیات مورد نیاز پروژه."],["◈","طراحی داخلی و دکوراسیون","چیدمان، متریال و طراحی فضای داخلی."],["◇","طراحی سه‌بعدی و نمایش","ارائه تصویری و رندر مفهومی طرح."],["▧","خدمات ساختمانی و اجرا","ساختار پیشنهادی برای اجرای پروژه."],["⚙","مشاوره تخنیکی و مهندسی","راهنمایی اولیه و بررسی نیازهای فنی."],["◉","مدیریت و نظارت پروژه","پیگیری مراحل و گزارش‌گیری پروژه."]
+        ],
+        steps:[["01","دریافت درخواست","ثبت اطلاعات اولیه و نیازهای مشتری"],["02","بررسی نیازمندی‌ها","تعیین دامنه و اطلاعات لازم"],["03","تهیه طرح اولیه","ارائه ایده و طرح مفهومی"],["04","تأیید مشتری","بازبینی و دریافت نظر مشتری"],["05","طراحی نهایی","تکمیل مدارک طراحی توافق‌شده"],["06","آغاز اجرا","شروع کار پس از تأیید و توافق"],["07","گزارش پیشرفت","ثبت و ارائه گزارش‌های دوره‌ای"],["08","تکمیل پروژه","بررسی موارد پایانی"],["09","تحویل نهایی","تحویل طبق توافق پروژه"]]
+      },
+      en: {
+        dir:"ltr",navHome:"Home",navServices:"Services",navProjects:"Projects",navProcess:"Process",navEstimate:"Estimate",navContact:"Contact",
+        heroEyebrow:"ARCHITECTURE • DESIGN • BUILD",heroTitle:"Spaces designed<br>for better living.",heroText:"ESKAN COMPANY — from the first idea and design through project supervision and delivery.",requestBtn:"Request a consultation",projectsBtn:"Explore projects",heroSample:"Sample illustrative image",
+        stat1:"Integrated project view",stat2:"Visual design presentation",stat3:"Transparent project stages",stat4:"Interface languages",statsNote:"These figures describe demo features, not the company's verified track record.",
+        serviceEyebrow:"WHAT WE DO",serviceTitle:"Engineering & design services",serviceIntro:"Suggested service structure for the company website. Final services and scope must be confirmed by ESKAN COMPANY.",
+        projectEyebrow:"SELECTED WORK",projectTitle:"Project gallery",projectIntro:"Images below are illustrative UI content and are not represented as real ESKAN COMPANY projects.",
+        processEyebrow:"CLEAR, STEP BY STEP",processTitle:"A project journey",processIntro:"Suggested workflow from inquiry to handover. Real project status requires a connected backend.",
+        estimateEyebrow:"INITIAL ESTIMATE",estimateTitle:"Get an indicative estimate",estimateText:"Demo calculator only. Rates are illustrative; the company must review requirements before issuing a final quotation.",estimateUnit:"Display currency: US dollars (USD)",
+        projectType:"Project type",residential:"Residential",commercial:"Commercial",interior:"Interior design",areaLabel:"Approx. area (m²)",serviceLevel:"Service package",designOnly:"Design",designSupervision:"Design & supervision",designBuild:"Design & full execution",calculateBtn:"Calculate estimate",estimateResult:"Indicative estimate",estimateDisclaimer:"Not a final price; subject to company confirmation.",printBtn:"Print / Save PDF",
+        contactEyebrow:"LET'S TALK",contactTitle:"Your next project starts here.",contactIntro:"Share the basics. In a production system, the team can follow up after backend setup.",phoneLabel:"Phone / WhatsApp",emailLabel:"Email",placeholderContact:"Contact details are placeholders; replace them with verified company information before launch.",
+        formTitle:"Project inquiry",nameLabel:"Full name",namePlaceholder:"Your full name",locationLabel:"Project location",locationPlaceholder:"City / area",detailsLabel:"Requirements",detailsPlaceholder:"Tell us about your project and needs...",areaPlaceholder:"e.g. 150",submitBtn:"Submit inquiry",localStorageNote:"Demo: data is stored only in this browser. A backend is required to receive inquiries in production.",
+        footerText:"© 2026 ESKAN COMPANY — Web app demo",backTop:"Back to top ↑",sent:"Inquiry saved in this browser. A server connection is required for production.",estimatePrefix:"Approx. $",currency:"",perSqm:" / m²",filterAll:"All",filterResidential:"Residential",filterCommercial:"Commercial",filterInterior:"Interior",filterPlans:"Plans & 3D",sample:"Demo sample",status:"Concept",view:"View details",
+        services:[
+          ["⌂","Architectural design","Space planning and design tailored to project needs."],["▤","Building plans","Preparation of proposed plans and design documents."],["▱","Facade & elevation","Development of the building's exterior language."],["⌗","Sections & technical details","Project-specific construction details and sections."],["◈","Interior design","Layout, materials and interior spaces."],["◇","3D visualization","Visual presentation and conceptual renders."],["▧","Construction services","Suggested structure for project execution."],["⚙","Technical consultancy","Initial engineering guidance and review."],["◉","Project management","Project coordination and progress reporting."]
+        ],
+        steps:[["01","Inquiry received","Capture initial project information"],["02","Requirements review","Define scope and required information"],["03","Concept design","Prepare and present initial ideas"],["04","Client approval","Review and gather client feedback"],["05","Final design","Complete agreed design documents"],["06","Execution begins","Start after approval and agreement"],["07","Progress updates","Record and share progress reports"],["08","Project completion","Review outstanding items"],["09","Final handover","Handover as agreed for the project"]]
+      },
+      ps: {
+        dir:"rtl",navHome:"کور",navServices:"خدمتونه",navProjects:"پروژې",navProcess:"کاري پړاوونه",navEstimate:"د لګښت اټکل",navContact:"اړیکه",
+        heroEyebrow:"معماري • ډیزاین • رغونه",heroTitle:"د ښه ژوند لپاره<br>ځایونه جوړوو.",heroText:"ESKAN COMPANY؛ له لومړني نظر او ډیزاین څخه د پروژې تر څارنې او بشپړېدو پورې ستاسو ملګری.",requestBtn:"د مشورې غوښتنه",projectsBtn:"پروژې وګورئ",heroSample:"د بېلګې انځور",
+        stat1:"د پروژې یوځای لید",stat2:"د ډیزاینونو بصري وړاندې کول",stat3:"د پروژې روښانه پړاوونه",stat4:"د رابطې ژبې",statsNote:"پورته شمېرې د دې نمونوي وېب‌اپ امکانات ښيي، نه د شرکت تایید شوی کاري سابقه.",
+        serviceEyebrow:"زموږ خدمتونه",serviceTitle:"د انجینرۍ او ډیزاین خدمتونه",serviceIntro:"د شرکت د معرفي لپاره د خدمتونو وړاندیز شوی جوړښت. وروستی لېست او د هر خدمت حدود باید ESKAN COMPANY تایید کړي.",
+        projectEyebrow:"غوره بېلګې",projectTitle:"د پروژو ګالري",projectIntro:"لاندې انځورونه د رابطې د ډیزاین نمونې دي او د ESKAN COMPANY ریښتینې پروژې نه دي.",
+        processEyebrow:"روښانه پړاوونه",processTitle:"د پروژې کاري لاره",processIntro:"دا وړاندیز شوی بهیر د غوښتنې له ثبت څخه تر سپارلو پورې دی. د ریښتینو پروژو لپاره Backend ته اړتیا ده.",
+        estimateEyebrow:"لومړنی اټکل",estimateTitle:"د لګښت اټکلي محاسبه",estimateText:"دا یوازې نمونوي محاسبه ده. نرخونه فرضي دي؛ وروستی قیمت د اړتیاوو له ارزونې وروسته شرکت ټاکي.",estimateUnit:"ښودل شوې پیسې: امریکایي ډالر (USD)",
+        projectType:"د پروژې ډول",residential:"استوګنیزه",commercial:"سوداګریزه",interior:"د داخلي ډیزاین",areaLabel:"اټکلي مساحت (متر مربع)",serviceLevel:"د خدمت ډول",designOnly:"ډیزاین",designSupervision:"ډیزاین او څارنه",designBuild:"ډیزاین او بشپړه رغونه",calculateBtn:"اټکل محاسبه کړئ",estimateResult:"اټکلی لګښت",estimateDisclaimer:"دا وروستی قیمت نه دی او د شرکت تایید ته اړتیا لري.",printBtn:"چاپ / PDF خوندي کول",
+        contactEyebrow:"خبرې پیل کړئ",contactTitle:"ستاسو راتلونکې پروژه له دې ځایه پیلېږي.",contactIntro:"لومړني معلومات ثبت کړئ. په اصلي سیستم کې به Backend د اړیکې لپاره کارول کېږي.",phoneLabel:"د اړیکې شمېره / واټس‌اپ",emailLabel:"برېښنالیک",placeholderContact:"د اړیکې معلومات نمونوي دي؛ د خپرېدو مخکې یې د شرکت په تایید شوو معلوماتو بدل کړئ.",
+        formTitle:"د پروژې غوښتنه",nameLabel:"بشپړ نوم",namePlaceholder:"خپل بشپړ نوم ولیکئ",locationLabel:"د پروژې ځای",locationPlaceholder:"ښار / سیمه",detailsLabel:"اړتیاوې",detailsPlaceholder:"د خپلې پروژې په اړه معلومات ولیکئ...",areaPlaceholder:"لکه 150",submitBtn:"غوښتنه ثبت کړئ",localStorageNote:"نمونه: معلومات یوازې په همدې براوزر کې خوندي کېږي. د ریښتینو غوښتنو لپاره Backend ته اړتیا ده.",
+        footerText:"© 2026 ESKAN COMPANY — د وېب‌اپ نمونه",backTop:"سر ته بېرته ↑",sent:"غوښتنه په همدې براوزر کې خوندي شوه. د اصلي کار لپاره سرور ته اړتیا ده.",estimatePrefix:"نږدې $",currency:"",perSqm:" / متر مربع",filterAll:"ټول",filterResidential:"استوګنیزې",filterCommercial:"سوداګریزې",filterInterior:"داخلي",filterPlans:"نقشې او 3D",sample:"نمونوي پروژه",status:"مفهومي طرحه",view:"تفصیل وګورئ",
+        services:[
+          ["⌂","د ودانۍ معماري ډیزاین","د پروژې د اړتیاوو له مخې د فضا طرحه."],["▤","د ودانۍ نقشې","د وړاندیز شویو نقشو او ډیزاین اسنادو چمتو کول."],["▱","د ودانۍ مخ او Elevation","د ودانۍ د باندنۍ بڼې ډیزاین."],["⌗","برخې او تخنیکي جزئیات","د پروژې لپاره اړین تخنیکي جزئیات."],["◈","داخلي ډیزاین او سینګار","د داخلي فضا، موادو او ترتیب ډیزاین."],["◇","درې‌بعدي لید","د طرحې بصري وړاندې کول."],["▧","د رغونې خدمتونه","د پروژې د اجرا وړاندیز شوی جوړښت."],["⚙","تخنیکي او انجینري مشوره","لومړنۍ تخنیکي لارښوونه او ارزونه."],["◉","د پروژې مدیریت او څارنه","د پروژې همغږي او د پرمختګ راپورونه."]
+        ],
+        steps:[["01","د غوښتنې ترلاسه کول","لومړني معلومات ثبتول"],["02","د اړتیاوو ارزونه","د کار حدود او اړین معلومات ټاکل"],["03","لومړنۍ طرحه","لومړني نظرونه وړاندې کول"],["04","د مشتری تایید","بیاکتنه او نظر اخیستل"],["05","وروستی ډیزاین","توافق شوي اسناد بشپړول"],["06","د اجرا پیل","له تایید او هوکړې وروسته پیل"],["07","د پرمختګ راپور","د کار د پرمختګ راپورونه"],["08","د پروژې بشپړېدل","پاتې موارد ارزول"],["09","وروستی سپارل","د هوکړې له مخې پروژه سپارل"]]
+      }
+    };
+
+    const projectData = [
+      {cat:"residential",title:{fa:"معاصر استوګنیز کور",en:"Contemporary Residence",ps:"معاصره استوګنیزه ودانۍ"},desc:{fa:"د کور مفهومي ډیزاین • نمونه",en:"Concept design • illustrative sample",ps:"مفهومي ډیزاین • نمونه"},img:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80"},
+      {cat:"commercial",title:{fa:"دفتر اداری مدرن",en:"Modern Office",ps:"عصري اداري دفتر"},desc:{fa:"ساختمان تجاری • نمونه",en:"Commercial building • sample",ps:"سوداګریزه ودانۍ • نمونه"},img:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"},
+      {cat:"interior",title:{fa:"فضای داخلی آرام",en:"Calm Interior",ps:"ارامه داخلي فضا"},desc:{fa:"طراحی داخلی • نمونه",en:"Interior design • sample",ps:"داخلي ډیزاین • نمونه"},img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"},
+      {cat:"plans",title:{fa:"مطالعه نقشه معماری",en:"Architectural Study",ps:"د معماري نقشې مطالعه"},desc:{fa:"نقشه و جزئیات • نمونه",en:"Plans & details • sample",ps:"نقشې او جزئیات • نمونه"},img:"https://images.unsplash.com/photo-1503387762-592de58c0b0d?auto=format&fit=crop&w=900&q=80"},
+      {cat:"commercial",title:{fa:"مجتمع شهری",en:"Urban Development",ps:"ښاري مجتمع"},desc:{fa:"طرح مفهومی • نمونه",en:"Concept proposal • sample",ps:"مفهومي طرحه • نمونه"},img:"https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=80"},
+      {cat:"residential",title:{fa:"خانه با طراحی مینیمال",en:"Minimal House",ps:"مینیمال کور"},desc:{fa:"تصویر معماری • نمونه",en:"Architectural image • sample",ps:"معماري انځور • نمونه"},img:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80"}
+    ];
+    const categoryKeys={all:"filterAll",residential:"filterResidential",commercial:"filterCommercial",interior:"filterInterior",plans:"filterPlans"};
+    let activeFilter="all", currentLang="fa";
+
+    function renderServices(){
+      const d=translations[currentLang];
+      document.getElementById("serviceCards").innerHTML=d.services.map(x=>`<article class="service-card"><div class="service-icon">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></article>`).join("");
+    }
+    function renderProjects(){
+      const d=translations[currentLang];
+      document.getElementById("filters").innerHTML=Object.keys(categoryKeys).map(k=>`<button class="filter ${activeFilter===k?"active":""}" data-filter="${k}">${d[categoryKeys[k]]}</button>`).join("");
+      document.getElementById("projectCards").innerHTML=projectData.filter(p=>activeFilter==="all"||p.cat===activeFilter).map((p,i)=>`
+        <article class="project"><img loading="lazy" src="${p.img}" alt="${p.title[currentLang]}">
+          <div class="project-body"><span class="sample-label">${d.sample}</span><h3>${p.title[currentLang]}</h3><p>${p.desc[currentLang]}</p>
+          <div class="project-meta"><span>${d.status}</span><a href="#" class="project-detail" data-title="${p.title[currentLang]}">${d.view} ↗</a></div></div></article>`).join("");
+      document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;renderProjects()});
+      document.querySelectorAll(".project-detail").forEach(a=>a.onclick=e=>{e.preventDefault();toast(a.dataset.title+" — "+d.sample)});
+    }
+    function renderSteps(){ document.getElementById("steps").innerHTML=translations[currentLang].steps.map(s=>`<article class="step"><div class="step-number">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></article>`).join("");}
+    function renderFormTypes(){
+      const d=translations[currentLang];
+      document.getElementById("formType").innerHTML=["residential","commercial","interior"].map(k=>`<option>${d[k]}</option>`).join("");
+    }
+    function setLanguage(lang){
+      currentLang=lang;
+      const d=translations[lang];
+      document.documentElement.lang=lang; document.body.dir=d.dir;
+      document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key=el.dataset.i18n;if(d[key]!==undefined)el.innerHTML=d[key];
+      });
+      document.querySelectorAll("[data-placeholder]").forEach(el=>el.placeholder=d[el.dataset.placeholder]||"");
+      renderServices();renderProjects();renderSteps();renderFormTypes();calculateEstimate();
+    }
+    document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+    document.getElementById("menuToggle").onclick=()=>document.getElementById("navlinks").classList.toggle("open");
+    document.querySelectorAll(".navlinks a").forEach(a=>a.onclick=()=>document.getElementById("navlinks").classList.remove("open"));
+
+    const rates={residential:28,commercial:36,interior:18};
+    const multipliers={design:1,full:1.45,execution:3.2};
+    function calculateEstimate(){
+      const type=document.getElementById("calcType").value;
+      const area=Math.max(0,Number(document.getElementById("area").value)||0);
+      const service=document.getElementById("calcService").value;
+      const estimate=Math.round(area*rates[type]*multipliers[service]);
+      const d=translations[currentLang];
+      document.getElementById("estimateValue").textContent=estimate?`${d.estimatePrefix}${estimate.toLocaleString()}${d.currency}${d.perSqm}`:"—";
+      return estimate;
+    }
+    document.getElementById("calculate").onclick=calculateEstimate;
+    ["calcType","area","calcService"].forEach(id=>document.getElementById(id).addEventListener("input",calculateEstimate));
+    document.getElementById("printBtn").onclick=()=>window.print();
+    document.getElementById("requestForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      const form=Object.fromEntries(new FormData(e.currentTarget).entries());
+      form.createdAt=new Date().toISOString();
+      const requests=JSON.parse(localStorage.getItem("eskan_demo_requests")||"[]");
+      requests.push(form);localStorage.setItem("eskan_demo_requests",JSON.stringify(requests));
+      const notice=document.getElementById("formNotice");
+      notice.textContent=translations[currentLang].sent;notice.style.display="block";
+      e.currentTarget.reset();
+    });
+    function toast(text){const t=document.getElementById("toast");t.textContent=text;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+    setLanguage("fa");
+  </script>
+</body>
+</html>
