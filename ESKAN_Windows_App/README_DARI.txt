@@ -1,30 +1,13 @@
-ESKAN COMPANY — نسخه ویندوز
-===========================
+ESKAN COMPANY — نسخه مستقل Windows بدون WebView2
 
-این بسته، پروژه ساخت نسخه ویندوزی برنامه ESKAN COMPANY است.
-برای اجرای برنامه به شکل EXE باید یک‌بار آن را در ویندوز Build کنید.
+این نسخه با Windows Forms ساخته می‌شود و هیچ وابستگی به Microsoft Edge WebView2 ندارد.
 
-نیازمندی‌ها:
-1) Windows 10 نسخه 64-bit
-2) .NET 8 SDK (رایگان): https://dotnet.microsoft.com/download/dotnet/8.0
-3) Microsoft Edge WebView2 Runtime (در بسیاری از ویندوزها همراه Edge موجود است):
-   https://developer.microsoft.com/microsoft-edge/webview2/
-4) اینترنت برای دریافت بسته‌های لازم در اولین Build.
+ساخت در GitHub:
+1) محتویات این پوشه را جایگزین فایل‌های پوشه ESKAN_Windows_App در مخزن کنید.
+2) Workflow فعلی باید دستور dotnet publish را روی ESKAN_Windows_App/ESKAN.Company.Windows.csproj اجرا کند.
+3) در تب Actions اجرای Build ESKAN Windows App را باز کنید.
+4) پس از موفقیت، Artifact با نام ESKAN-COMPANY-Windows-x64 را دانلود و Extract کنید.
+5) فایل ESKAN COMPANY.exe را اجرا نمایید.
 
-روش ساخت:
-1) فایل ZIP را Extract کنید.
-2) داخل پوشه ESKAN_Windows_App بروید.
-3) روی Build-Windows.ps1 راست‌کلیک و Run with PowerShell را انتخاب کنید.
-   یا PowerShell را در همین پوشه باز کرده و اجرا کنید:
-   powershell -ExecutionPolicy Bypass -File .\Build-Windows.ps1
-4) پس از موفقیت، فایل برنامه در این مسیر ساخته می‌شود:
-   publish\ESKAN COMPANY.exe
-5) فایل EXE را اجرا کنید. برای ساخت میانبر، روی EXE راست‌کلیک کنید و Create shortcut را بزنید.
-
-نکته مهم:
-- این بسته هنوز فایل EXE نهایی نیست؛ اسکریپت آن را روی ویندوز شما می‌سازد.
-- این برنامه همان نسخه HTML فعلی را در پنجره دسکتاپ نمایش می‌دهد.
-- فرم درخواست فعلاً اطلاعات را در مرورگر همان دستگاه ذخیره می‌کند؛ Backend و دیتابیس مرکزی هنوز وصل نیست.
-- نرخ‌های ماشین‌حساب نمونه‌اند و باید توسط شرکت تأیید شوند.
-- شماره تلفن و ایمیل نمونه داخل HTML باید با اطلاعات رسمی شرکت جایگزین شوند.
-- برای نمایش عکس‌های آنلاین، اتصال اینترنت لازم است.
+خروجی self-contained است و به نصب .NET Runtime جداگانه نیاز ندارد. برنامه برای Windows x64 ساخته می‌شود.
+توجه: فرم درخواست در این نسخه، اطلاعات را فقط در Documents\ESKAN Requests ذخیره می‌کند. این نسخهٔ اولیهٔ دسکتاپ است و هنوز به سرور یا دیتابیس آنلاین وصل نیست.
