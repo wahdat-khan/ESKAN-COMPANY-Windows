@@ -1,0 +1,11 @@
+{
+  "name": "ESKAN COMPANY",
+  "short_name": "ESKAN",
+  "description": "Build Better · Live Better",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101315",
+  "theme_color": "#101315",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
